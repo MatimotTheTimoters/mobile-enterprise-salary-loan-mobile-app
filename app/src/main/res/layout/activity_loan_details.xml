@@ -1,10 +1,110 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".LoanDetailsActivity">
+    tools:context=".LoanDetailsActivity"
+    android:padding="16dp">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!--Loan Amount-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="">
+
+            <TextView
+                android:id="@+id/tvLoanAmountLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Loan Amount: " />
+            <TextView
+                android:id="@+id/tvLoanAmountValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="[loanAmount]" />
+        </LinearLayout>
+
+        <!--Interest-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvInterestLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Interest: " />
+            <TextView
+                android:id="@+id/tvInterestValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="[interest]" />
+        </LinearLayout>
+
+        <!--Take Home Loan-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvHomeLoanLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Home Loan: " />
+            <TextView
+                android:id="@+id/tvHomeLoanValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="[homeLoan]" />
+        </LinearLayout>
+
+        <!--Service Charge-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvServiceChargeLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Service Charge: " />
+            <TextView
+                android:id="@+id/tvServiceChargeValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="[serviceCharge]" />
+        </LinearLayout>
+
+        <!--Monthly Amortization-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvMonthlyAmortizationLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Monthly Amortization: " />
+            <TextView
+                android:id="@+id/tvMonthlyAmortizationValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="[monthlyAmortization]" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</RelativeLayout>
