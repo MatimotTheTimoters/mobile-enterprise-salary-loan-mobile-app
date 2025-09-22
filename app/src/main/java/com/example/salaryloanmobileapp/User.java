@@ -1,6 +1,8 @@
 package com.example.salaryloanmobileapp;
 
-public class User {
+import java.io.Serializable;
+
+public class User implements Serializable {
     // Variables
     private String firstName, lastName, email, password;
     private double monthlySalary;

@@ -11,6 +11,8 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.salaryloanmobileapp.User;
 
 public class LoanDetailsActivity extends AppCompatActivity {
+    User registeredUser;
+    double monthlySalary;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -22,5 +24,19 @@ public class LoanDetailsActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        registeredUser = (User) getIntent().getSerializableExtra("newUser");
+    }
+
+    public void assignIDs() {
+
+    }
+
+    public void calculateLoan() {
+
+    }
+
+    public void displayOutput() {
+
     }
 }

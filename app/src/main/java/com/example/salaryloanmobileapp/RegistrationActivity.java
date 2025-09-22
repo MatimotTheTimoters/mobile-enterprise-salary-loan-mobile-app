@@ -1,5 +1,6 @@
 package com.example.salaryloanmobileapp;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -50,12 +51,16 @@ public class RegistrationActivity extends AppCompatActivity {
     public void btnRegisterOnClick(int id) {
         btnRegister = (Button) findViewById(id);
         btnRegister.setOnClickListener(view -> {
+            User newUser = addUser();
+
             // Start intent
-            addUser();
+            Intent intent = new Intent(RegistrationActivity.this, LoanDetailsActivity.class);
+            intent.putExtra("newUser", newUser);
+            startActivity(intent);
         });
     }
 
-    public void addUser() {
+    public User addUser() {
         // Get input
         String firstName = etFirstName.getText().toString();
         String lastName = etLastName.getText().toString();
@@ -69,15 +74,19 @@ public class RegistrationActivity extends AppCompatActivity {
                 basicSalary == 0.0 || email.isEmpty() ||
                 password.isEmpty() || confirmPassword.isEmpty()) {
             Toast.makeText(getApplicationContext(), "Input is missing or invalid", Toast.LENGTH_SHORT).show();
-            return;
+            return null;
         }
 
         // Check if passwords match
         if (password.equals(confirmPassword)) {
-            users.add(new User(firstName, lastName, email, password, basicSalary));
+            User newUser = new User(firstName, lastName, email, password, basicSalary);
+            users.add(newUser);
+            return newUser;
         }
         else {
             Toast.makeText(getApplicationContext(), "Passwords don't match.", Toast.LENGTH_SHORT).show();
         }
+
+        return null;
     }
 }
