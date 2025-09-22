@@ -54,9 +54,11 @@ public class RegistrationActivity extends AppCompatActivity {
             boolean userAdded = addUser();
 
             // Start intent
-            Intent intent = new Intent(RegistrationActivity.this, LoginActivity.class);
-            intent.putExtra("users", users);
-            startActivity(intent);
+            if (userAdded) {
+                Intent intent = new Intent(RegistrationActivity.this, LoginActivity.class);
+                intent.putExtra("users", users);
+                startActivity(intent);
+            }
         });
     }
 
