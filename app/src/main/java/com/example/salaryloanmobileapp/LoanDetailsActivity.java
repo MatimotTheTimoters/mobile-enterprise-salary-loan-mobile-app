@@ -90,10 +90,10 @@ public class LoanDetailsActivity extends AppCompatActivity {
     }
 
     public void displayOutput(double loanAmount, double interest, double serviceCharge, double homeLoan, double monthlyAmortization) {
-        tvLoanAmount.setText(String.format("%.2f",loanAmount));
-        tvInterest.setText(String.format("%.2f",interest));
-        tvServiceCharge.setText(String.format("%.2f",serviceCharge));
-        tvTakeHomeLoan.setText(String.format("%.2f",homeLoan));
-        tvMonthlyAmortization.setText(String.format("%.2f",monthlyAmortization));
+        tvLoanAmount.setText(String.valueOf(loanAmount));
+        tvInterest.setText(String.valueOf(interest));
+        tvServiceCharge.setText(String.valueOf(serviceCharge));
+        tvTakeHomeLoan.setText(String.valueOf(homeLoan));
+        tvMonthlyAmortization.setText(String.valueOf(monthlyAmortization));
     }
 }
