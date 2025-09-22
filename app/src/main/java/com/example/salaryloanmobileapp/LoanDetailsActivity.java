@@ -1,6 +1,7 @@
 package com.example.salaryloanmobileapp;
 
 import android.os.Bundle;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -16,6 +17,7 @@ import com.example.salaryloanmobileapp.User;
 public class LoanDetailsActivity extends AppCompatActivity {
     TextView tvLoanAmount, tvInterest, tvTakeHomeLoan, tvServiceCharge, tvMonthlyAmortization;
     EditText etMonthsToPay;
+    Button btnCalculateLoan;
     User registeredUser;
     double monthlySalary;
 
@@ -44,6 +46,13 @@ public class LoanDetailsActivity extends AppCompatActivity {
         etMonthsToPay = (EditText) findViewById(R.id.etMonthsToPay);
     }
 
+    public void btnCalculateLoanOnClick(int id) {
+        btnCalculateLoan = (Button) findViewById(id);
+        btnCalculateLoan.setOnClickListener(view -> {
+            calculateLoan();
+        });
+    }
+
     public double calculateInterestRate(int monthsToPay) {
         if (monthsToPay < 1 || monthsToPay > 25) {
             Toast.makeText(getApplicationContext(), "Months to pay cannot be below 1 or greater than 25.", Toast.LENGTH_SHORT).show();
@@ -69,9 +78,15 @@ public class LoanDetailsActivity extends AppCompatActivity {
         double serviceCharge = loanAmount * 0.2;
         double homeLoan = loanAmount - (interest + serviceCharge);
         double monthlyAmortization = loanAmount / monthsToPay;
+
+        displayOutput(loanAmount, interest, serviceCharge, homeLoan, monthlyAmortization);
     }
 
-    public void displayOutput() {
-
+    public void displayOutput(double loanAmount, double interest, double serviceCharge, double homeLoan, double monthlyAmortization) {
+        tvLoanAmount.setText(String.valueOf(loanAmount));
+        tvInterest.setText(String.valueOf(interest));
+        tvServiceCharge.setText(String.valueOf(serviceCharge));
+        tvTakeHomeLoan.setText(String.valueOf(homeLoan));
+        tvMonthlyAmortization.setText(String.valueOf(monthlyAmortization));
     }
 }
