@@ -1,7 +1,9 @@
 package com.example.salaryloanmobileapp;
 
 import android.os.Bundle;
+import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,6 +15,7 @@ import com.example.salaryloanmobileapp.User;
 
 public class LoanDetailsActivity extends AppCompatActivity {
     TextView tvLoanAmount, tvInterest, tvTakeHomeLoan, tvServiceCharge, tvMonthlyAmortization;
+    EditText etMonthsToPay;
     User registeredUser;
     double monthlySalary;
 
@@ -37,10 +40,35 @@ public class LoanDetailsActivity extends AppCompatActivity {
         tvTakeHomeLoan = (TextView) findViewById(R.id.tvHomeLoanValue);
         tvServiceCharge = (TextView) findViewById(R.id.tvServiceChargeValue);
         tvMonthlyAmortization = (TextView) findViewById(R.id.tvMonthlyAmortizationValue);
+
+        etMonthsToPay = (EditText) findViewById(R.id.etMonthsToPay);
+    }
+
+    public double calculateInterestRate(int monthsToPay) {
+        if (monthsToPay < 1 || monthsToPay > 25) {
+            Toast.makeText(getApplicationContext(), "Months to pay cannot be below 1 or greater than 25.", Toast.LENGTH_SHORT).show();
+            return -1;
+        }
+
+        return (monthsToPay >= 1 || monthsToPay <= 5) ? 0.62 :
+               (monthsToPay >= 6 || monthsToPay <= 10) ? 0.65 :
+               (monthsToPay >= 11 || monthsToPay <= 15) ? 0.68 :
+               (monthsToPay >= 16 || monthsToPay <= 20) ? 0.75 : 0.80;
     }
 
     public void calculateLoan() {
+        double loanAmount = monthlySalary * 2.5;
+        int monthsToPay = Integer.parseInt(String.valueOf(etMonthsToPay.getText()));
+        double interestRate = calculateInterestRate(monthsToPay);
 
+        if (interestRate == -1) {
+            return;
+        }
+
+        double interest = loanAmount * monthsToPay * interestRate;
+        double serviceCharge = loanAmount * 0.2;
+        double homeLoan = loanAmount - (interest + serviceCharge);
+        double monthlyAmortization = loanAmount / monthsToPay;
     }
 
     public void displayOutput() {
