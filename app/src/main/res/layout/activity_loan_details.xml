@@ -14,7 +14,27 @@
         android:orientation="vertical"
         android:padding="16dp">
 
+        <!--Current User-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvCurrentUser"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Current User: " />
+
+            <TextView
+                android:id="@+id/tvCurrentUserValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="[currentUser]" />
+        </LinearLayout>
+
         <!--Months to Pay-->
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

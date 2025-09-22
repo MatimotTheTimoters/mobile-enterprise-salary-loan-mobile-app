@@ -15,7 +15,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.salaryloanmobileapp.User;
 
 public class LoanDetailsActivity extends AppCompatActivity {
-    TextView tvLoanAmount, tvInterest, tvTakeHomeLoan, tvServiceCharge, tvMonthlyAmortization;
+    TextView tvCurrentUser, tvLoanAmount, tvInterest, tvTakeHomeLoan, tvServiceCharge, tvMonthlyAmortization;
     EditText etMonthsToPay;
     Button btnCalculateLoan;
     User registeredUser;
@@ -32,13 +32,17 @@ public class LoanDetailsActivity extends AppCompatActivity {
             return insets;
         });
 
-        registeredUser = (User) getIntent().getSerializableExtra("registeredUser");
-        monthlySalary = registeredUser.getMonthlySalary();
-
         assignIDs();
+
+        registeredUser = (User) getIntent().getSerializableExtra("registeredUser");
+        double monthlySalary = registeredUser.getMonthlySalary();
+
+        String fullName = String.format("%1s %2s",registeredUser.getFirstName(), registeredUser.getLastName());
+        tvCurrentUser.setText(fullName);
     }
 
     public void assignIDs() {
+        tvCurrentUser = (TextView) findViewById(R.id.tvCurrentUserValue);
         tvLoanAmount = (TextView) findViewById(R.id.tvLoanAmountValue);
         tvInterest = (TextView) findViewById(R.id.tvInterestValue);
         tvTakeHomeLoan = (TextView) findViewById(R.id.tvHomeLoanValue);
@@ -86,10 +90,10 @@ public class LoanDetailsActivity extends AppCompatActivity {
     }
 
     public void displayOutput(double loanAmount, double interest, double serviceCharge, double homeLoan, double monthlyAmortization) {
-        tvLoanAmount.setText(String.valueOf(loanAmount));
-        tvInterest.setText(String.valueOf(interest));
-        tvServiceCharge.setText(String.valueOf(serviceCharge));
-        tvTakeHomeLoan.setText(String.valueOf(homeLoan));
-        tvMonthlyAmortization.setText(String.valueOf(monthlyAmortization));
+        tvLoanAmount.setText(String.format("%.2f",loanAmount));
+        tvInterest.setText(String.format("%.2f",interest));
+        tvServiceCharge.setText(String.format("%.2f",serviceCharge));
+        tvTakeHomeLoan.setText(String.format("%.2f",homeLoan));
+        tvMonthlyAmortization.setText(String.format("%.2f",monthlyAmortization));
     }
 }
