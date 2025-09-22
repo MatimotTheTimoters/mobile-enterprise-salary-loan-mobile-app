@@ -34,6 +34,8 @@ public class LoanDetailsActivity extends AppCompatActivity {
 
         registeredUser = (User) getIntent().getSerializableExtra("newUser");
         monthlySalary = registeredUser.getMonthlySalary();
+
+        assignIDs();
     }
 
     public void assignIDs() {
@@ -44,6 +46,7 @@ public class LoanDetailsActivity extends AppCompatActivity {
         tvMonthlyAmortization = (TextView) findViewById(R.id.tvMonthlyAmortizationValue);
 
         etMonthsToPay = (EditText) findViewById(R.id.etMonthsToPay);
+        btnCalculateLoanOnClick(R.id.btnCalculate);
     }
 
     public void btnCalculateLoanOnClick(int id) {
