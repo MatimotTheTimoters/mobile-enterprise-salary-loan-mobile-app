@@ -51,16 +51,16 @@ public class RegistrationActivity extends AppCompatActivity {
     public void btnRegisterOnClick(int id) {
         btnRegister = (Button) findViewById(id);
         btnRegister.setOnClickListener(view -> {
-            User newUser = addUser();
+            addUser();
 
             // Start intent
             Intent intent = new Intent(RegistrationActivity.this, LoginActivity.class);
-            intent.putExtra("newUser", newUser);
+            intent.putExtra("users", users);
             startActivity(intent);
         });
     }
 
-    public User addUser() {
+    public void addUser() {
         // Get input
         String firstName = etFirstName.getText().toString();
         String lastName = etLastName.getText().toString();
@@ -74,19 +74,15 @@ public class RegistrationActivity extends AppCompatActivity {
                 basicSalary == 0.0 || email.isEmpty() ||
                 password.isEmpty() || confirmPassword.isEmpty()) {
             Toast.makeText(getApplicationContext(), "Input is missing or invalid", Toast.LENGTH_SHORT).show();
-            return null;
         }
 
         // Check if passwords match
         if (password.equals(confirmPassword)) {
             User newUser = new User(firstName, lastName, email, password, basicSalary);
             users.add(newUser);
-            return newUser;
         }
         else {
             Toast.makeText(getApplicationContext(), "Passwords don't match.", Toast.LENGTH_SHORT).show();
         }
-
-        return null;
     }
 }

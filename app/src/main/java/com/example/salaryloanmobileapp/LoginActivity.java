@@ -34,7 +34,7 @@ public class LoginActivity extends AppCompatActivity {
         });
 
         assignIDs();
-        users =
+        users = (ArrayList<User>) getIntent().getSerializableExtra("users");
     }
 
     public void assignIDs() {
@@ -47,13 +47,10 @@ public class LoginActivity extends AppCompatActivity {
     public void btnLoginOnClick(int id) {
         btnLogin = (Button) findViewById(id);
         btnLogin.setOnClickListener(view -> {
-            registeredUser = (User) getIntent().getSerializableExtra("newUser");
-            String email = registeredUser.getEmail();
-            String password = registeredUser.getPassword();
+            User registeredUser = findUser(users);
+            boolean userFound = registeredUser != null;
 
-            if (email.equals(String.valueOf(etEmail.getText())) &&
-                    password.equals(String.valueOf(etPassword.getText()))
-            ) {
+            if (userFound) {
                 // Start intent
                 Intent intent = new Intent(LoginActivity.this, LoanDetailsActivity.class);
                 intent.putExtra("registeredUser", registeredUser);
@@ -62,5 +59,20 @@ public class LoginActivity extends AppCompatActivity {
                 Toast.makeText(getApplicationContext(), "Invalid login credentials.", Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    public User findUser(ArrayList<User> users) {
+        for (User user: users) {
+            String email = user.getEmail();
+            String password = user.getPassword();
+
+            if (email.equals(String.valueOf(etEmail.getText())) &&
+                    password.equals(String.valueOf(etPassword.getText()))
+            ) {
+                return user;
+            }
+        }
+
+        return null;
     }
 }
