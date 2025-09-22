@@ -33,10 +33,20 @@ public class RegistrationActivity extends AppCompatActivity {
 
     // Methods
     public void assignIDs() {
+        etFirstName = (EditText) findViewById(R.id.etFirstName);
+        etLastName = (EditText) findViewById(R.id.etLastName);
+        etBasicSalary = (EditText) findViewById(R.id.etBasicSalary);
+        etEmail = (EditText) findViewById(R.id.etEmail);
+        etPassword = (EditText) findViewById(R.id.etPassword);
+        etConfirmPassword = (EditText) findViewById(R.id.etConfirmPassword);
 
+        btnRegisterOnClick(R.id.btnRegister);
     }
 
     public void btnRegisterOnClick(int id) {
-
+        btnRegister = (Button) findViewById(id);
+        btnRegister.setOnClickListener(view -> {
+            // Start intent
+        });
     }
 }
