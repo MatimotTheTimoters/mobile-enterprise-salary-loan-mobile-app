@@ -3,6 +3,7 @@ package com.example.salaryloanmobileapp;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -11,6 +12,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.salaryloanmobileapp.User;
+
 import java.util.ArrayList;
 
 public class RegistrationActivity extends AppCompatActivity {
@@ -29,6 +31,8 @@ public class RegistrationActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        assignIDs();
     }
 
     // Methods
@@ -47,6 +51,33 @@ public class RegistrationActivity extends AppCompatActivity {
         btnRegister = (Button) findViewById(id);
         btnRegister.setOnClickListener(view -> {
             // Start intent
+            addUser();
         });
+    }
+
+    public void addUser() {
+        // Get input
+        String firstName = etFirstName.getText().toString();
+        String lastName = etLastName.getText().toString();
+        double basicSalary = Double.parseDouble(etBasicSalary.getText().toString());
+        String email = etEmail.getText().toString();
+        String password = etPassword.getText().toString();
+        String confirmPassword = etConfirmPassword.getText().toString();
+
+        // Check if input empty
+        if (firstName.isEmpty() || lastName.isEmpty() ||
+                basicSalary == 0.0 || email.isEmpty() ||
+                password.isEmpty() || confirmPassword.isEmpty()) {
+            Toast.makeText(getApplicationContext(), "Input is missing or invalid", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // Check if passwords match
+        if (password.equals(confirmPassword)) {
+            users.add(new User(firstName, lastName, email, password, basicSalary));
+        }
+        else {
+            Toast.makeText(getApplicationContext(), "Passwords don't match.", Toast.LENGTH_SHORT).show();
+        }
     }
 }
