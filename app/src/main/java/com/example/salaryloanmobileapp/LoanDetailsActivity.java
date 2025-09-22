@@ -32,7 +32,7 @@ public class LoanDetailsActivity extends AppCompatActivity {
             return insets;
         });
 
-        registeredUser = (User) getIntent().getSerializableExtra("newUser");
+        registeredUser = (User) getIntent().getSerializableExtra("registeredUser");
         monthlySalary = registeredUser.getMonthlySalary();
 
         assignIDs();

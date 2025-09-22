@@ -54,7 +54,7 @@ public class RegistrationActivity extends AppCompatActivity {
             User newUser = addUser();
 
             // Start intent
-            Intent intent = new Intent(RegistrationActivity.this, LoanDetailsActivity.class);
+            Intent intent = new Intent(RegistrationActivity.this, LoginActivity.class);
             intent.putExtra("newUser", newUser);
             startActivity(intent);
         });
