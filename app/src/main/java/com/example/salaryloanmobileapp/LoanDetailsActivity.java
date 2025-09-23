@@ -35,7 +35,7 @@ public class LoanDetailsActivity extends AppCompatActivity {
         assignIDs();
 
         registeredUser = (User) getIntent().getSerializableExtra("registeredUser");
-        double monthlySalary = registeredUser.getMonthlySalary();
+        monthlySalary = registeredUser.getMonthlySalary();
 
         String fullName = String.format("%1s %2s",registeredUser.getFirstName(), registeredUser.getLastName());
         tvCurrentUser.setText(fullName);
@@ -66,10 +66,10 @@ public class LoanDetailsActivity extends AppCompatActivity {
             return -1;
         }
 
-        return (monthsToPay >= 1 || monthsToPay <= 5) ? 0.62 :
-               (monthsToPay >= 6 || monthsToPay <= 10) ? 0.65 :
-               (monthsToPay >= 11 || monthsToPay <= 15) ? 0.68 :
-               (monthsToPay >= 16 || monthsToPay <= 20) ? 0.75 : 0.80;
+        return (monthsToPay >= 1 && monthsToPay <= 5) ? 0.0062 :
+               (monthsToPay >= 6 && monthsToPay <= 10) ? 0.0065 :
+               (monthsToPay >= 11 && monthsToPay <= 15) ? 0.0068 :
+               (monthsToPay >= 16 && monthsToPay <= 20) ? 0.0075 : 0.80;
     }
 
     public void calculateLoan() {
@@ -82,7 +82,7 @@ public class LoanDetailsActivity extends AppCompatActivity {
         }
 
         double interest = loanAmount * monthsToPay * interestRate;
-        double serviceCharge = loanAmount * 0.2;
+        double serviceCharge = loanAmount * 0.02;
         double homeLoan = loanAmount - (interest + serviceCharge);
         double monthlyAmortization = loanAmount / monthsToPay;
 
