@@ -69,7 +69,7 @@ public class LoanDetailsActivity extends AppCompatActivity {
         return (monthsToPay >= 1 && monthsToPay <= 5) ? 0.0062 :
                (monthsToPay >= 6 && monthsToPay <= 10) ? 0.0065 :
                (monthsToPay >= 11 && monthsToPay <= 15) ? 0.0068 :
-               (monthsToPay >= 16 && monthsToPay <= 20) ? 0.0075 : 0.80;
+               (monthsToPay >= 16 && monthsToPay <= 20) ? 0.0075 : 0.0080;
     }
 
     public void calculateLoan() {
